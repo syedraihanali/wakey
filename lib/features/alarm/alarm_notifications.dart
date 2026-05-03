@@ -252,7 +252,6 @@ class AlarmNotifications {
         showWhen: true,
         enableVibration: true,
         playSound: true,
-        sound: const RawResourceAndroidNotificationSound('alarm_sound'),
         ticker: 'Your alarm is ringing!',
         visibility: NotificationVisibility.public,
         autoCancel: false,
@@ -287,7 +286,7 @@ class AlarmNotifications {
         threadIdentifier: 'alarm_thread',
         subtitle: 'Time to wake up!',
         interruptionLevel: InterruptionLevel.critical,
-        sound: 'alarm_sound.wav',
+        sound: 'default',
         badgeNumber: 1,
       ),
     );
