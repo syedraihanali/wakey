@@ -46,7 +46,7 @@ class AlarmNotifications {
       );
 
       await _notificationsPlugin.initialize(
-        initSettings,
+        settings: initSettings,
         onDidReceiveNotificationResponse: _onNotificationResponse,
       );
 
@@ -208,11 +208,11 @@ class AlarmNotifications {
     }
 
     await _notificationsPlugin.zonedSchedule(
-      alarm.id.hashCode,
-      'Wakey Alarm 🔔',
-      _getAlarmMessage(alarm),
-      tz.TZDateTime.from(alarm.dateTime, tz.local),
-      _getAlarmNotificationDetails(alarm),
+      id: alarm.id.hashCode,
+      title: 'Wakey Alarm 🔔',
+      body: _getAlarmMessage(alarm),
+      scheduledDate: tz.TZDateTime.from(alarm.dateTime, tz.local),
+      notificationDetails: _getAlarmNotificationDetails(alarm),
       payload: alarm.id,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
@@ -227,11 +227,11 @@ class AlarmNotifications {
     
     if (reminderTime.isAfter(DateTime.now())) {
       await _notificationsPlugin.zonedSchedule(
-        '${alarm.id}_reminder'.hashCode,
-        'Upcoming Alarm ⏰',
-        'Your alarm "${alarm.label ?? 'Alarm'}" will ring in 5 minutes',
-        tz.TZDateTime.from(reminderTime, tz.local),
-        _getReminderNotificationDetails(),
+        id: '${alarm.id}_reminder'.hashCode,
+        title: 'Upcoming Alarm ⏰',
+        body: 'Your alarm "${alarm.label ?? 'Alarm'}" will ring in 5 minutes',
+        scheduledDate: tz.TZDateTime.from(reminderTime, tz.local),
+        notificationDetails: _getReminderNotificationDetails(),
         payload: '${alarm.id}_reminder',
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );
@@ -352,10 +352,10 @@ class AlarmNotifications {
   /// Show snooze confirmation notification
   static Future<void> showSnoozeConfirmation(int minutes) async {
     await _notificationsPlugin.show(
-      999999, // Unique ID for snooze confirmation
-      'Alarm Snoozed ⏰',
-      'Your alarm has been snoozed for $minutes minutes',
-      NotificationDetails(
+      id: 999999, // Unique ID for snooze confirmation
+      title: 'Alarm Snoozed ⏰',
+      body: 'Your alarm has been snoozed for $minutes minutes',
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _reminderChannelId,
           _reminderChannelName,
@@ -376,9 +376,9 @@ class AlarmNotifications {
 
   /// Cancel an alarm notification
   static Future<void> cancelAlarm(String alarmId) async {
-    await _notificationsPlugin.cancel(alarmId.hashCode);
+    await _notificationsPlugin.cancel(id: alarmId.hashCode);
     // Also cancel reminder notification
-    await _notificationsPlugin.cancel('${alarmId}_reminder'.hashCode);
+    await _notificationsPlugin.cancel(id: '${alarmId}_reminder'.hashCode);
   }
 
   /// Cancel all notifications
@@ -429,10 +429,10 @@ class AlarmNotifications {
   /// Show a test notification
   static Future<void> showTestNotification() async {
     await _notificationsPlugin.show(
-      888888,
-      'Test Notification 🔔',
-      'This is a test notification to verify the alarm system works correctly.',
-      NotificationDetails(
+      id: 888888,
+      title: 'Test Notification 🔔',
+      body: 'This is a test notification to verify the alarm system works correctly.',
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
           _channelName,

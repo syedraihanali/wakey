@@ -36,7 +36,7 @@ class AlarmNotificationService {
     );
 
     await _notificationsPlugin.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse: _onNotificationResponse,
     );
 
@@ -150,11 +150,11 @@ class AlarmNotificationService {
     }
     
     await _notificationsPlugin.zonedSchedule(
-      alarm.id.hashCode, // Use alarm ID hash as notification ID
-      'Wakey Alarm 🔔',
-      'Time to wake up! Your alarm is ringing.',
-      tz.TZDateTime.from(alarm.dateTime, tz.local),
-      NotificationDetails(
+      id: alarm.id.hashCode, // Use alarm ID hash as notification ID
+      title: 'Wakey Alarm 🔔',
+      body: 'Time to wake up! Your alarm is ringing.',
+      scheduledDate: tz.TZDateTime.from(alarm.dateTime, tz.local),
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'alarm_channel',
           'Alarm Notifications',
@@ -213,7 +213,7 @@ class AlarmNotificationService {
 
   /// Cancel an alarm notification
   static Future<void> cancelAlarm(String alarmId) async {
-    await _notificationsPlugin.cancel(alarmId.hashCode);
+    await _notificationsPlugin.cancel(id: alarmId.hashCode);
   }
 
   /// Cancel all alarm notifications
