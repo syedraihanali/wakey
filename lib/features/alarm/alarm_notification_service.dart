@@ -167,7 +167,6 @@ class AlarmNotificationService {
           showWhen: true,
           enableVibration: true,
           playSound: true,
-          sound: RawResourceAndroidNotificationSound('alarm_sound'),
           ticker: 'Alarm is ringing!',
           visibility: NotificationVisibility.public,
           autoCancel: false,
