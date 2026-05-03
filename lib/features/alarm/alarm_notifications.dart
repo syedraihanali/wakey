@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -36,7 +35,7 @@ class AlarmNotifications {
         requestAlertPermission: true,
         requestBadgePermission: true,
         requestSoundPermission: true,
-        requestCriticalPermission: true,
+        // Critical alerts require Apple's special entitlement approval — don't request
       );
 
       // Combined initialization
@@ -285,7 +284,7 @@ class AlarmNotifications {
         categoryIdentifier: 'alarm_category',
         threadIdentifier: 'alarm_thread',
         subtitle: 'Time to wake up!',
-        interruptionLevel: InterruptionLevel.critical,
+        interruptionLevel: InterruptionLevel.timeSensitive,
         sound: 'default',
         badgeNumber: 1,
       ),

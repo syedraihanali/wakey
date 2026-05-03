@@ -193,7 +193,7 @@ class AlarmNotificationService {
           threadIdentifier: 'alarm_thread',
           subtitle: 'Wake up time!',
           attachments: [],
-          interruptionLevel: InterruptionLevel.critical,
+          interruptionLevel: InterruptionLevel.timeSensitive,
           sound: 'default',
           badgeNumber: 1,
         ),
