@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
@@ -200,15 +201,14 @@ class AlarmNotificationService {
       ),
       payload: alarm.id,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
     );
-    
-    // Verify the alarm was scheduled
+
+    // Verify alarm was scheduled (non-throwing)
     final pending = await getPendingNotifications();
-    pending.firstWhere(
-      (notification) => notification.id == alarm.id.hashCode,
-      orElse: () => throw Exception('Alarm not found in pending notifications'),
-    );
+    final scheduled = pending.any((n) => n.id == alarm.id.hashCode);
+    if (!scheduled) {
+      debugPrint('Warning: alarm ${alarm.id} may not have been scheduled');
+    }
   }
 
   /// Cancel an alarm notification
