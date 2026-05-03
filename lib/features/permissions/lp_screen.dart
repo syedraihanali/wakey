@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -41,7 +39,9 @@ class _LocationPermissionScreenState extends State<LocationPermissionScreen> {
 
       // Step 3: Get current position
       final Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
 
       // Step 4: Reverse geocoding to get city & country
@@ -50,7 +50,8 @@ class _LocationPermissionScreenState extends State<LocationPermissionScreen> {
         position.longitude,
       );
 
-      Placemark place = placemarks[0];
+      if (placemarks.isEmpty) throw 'Could not determine location name.';
+      Placemark place = placemarks.first;
 
       // Step 5: Navigate to home with location info
       Get.off(() => HomeScreen(
