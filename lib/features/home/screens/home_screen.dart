@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -69,7 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
       Position pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
 
       List<Placemark> placemarks = await placemarkFromCoordinates(
@@ -77,7 +77,8 @@ class _HomeScreenState extends State<HomeScreen> {
         pos.longitude,
       );
 
-      Placemark place = placemarks[0];
+      if (placemarks.isEmpty) throw 'Could not determine location name.';
+      Placemark place = placemarks.first;
 
       setState(() {
         _city = place.locality;
@@ -253,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   : 'Enable location to start adding alarms',
                               textAlign: TextAlign.center,
                               style: AppTextTheme.bodySmallStyle(context).copyWith(
-                                color: Colors.white.withOpacity(0.4),
+                                color: Colors.white.withValues(alpha: 0.4),
                               ),
                             ),
                           ],
