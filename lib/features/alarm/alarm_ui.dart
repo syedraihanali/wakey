@@ -157,9 +157,9 @@ class _AlarmUIState extends State<AlarmUI> {
                     vertical: screenHeight * 0.015,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withOpacity(0.1),
+                    color: Colors.orange.withValues(alpha:0.1),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.orange.withOpacity(0.3)),
+                    border: Border.all(color: Colors.orange.withValues(alpha:0.3)),
                   ),
                   child: Row(
                     children: [
@@ -406,7 +406,7 @@ class _AlarmUIState extends State<AlarmUI> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.2),
+            color: Colors.blue.withValues(alpha:0.2),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
@@ -588,9 +588,9 @@ class _AlarmPickerDialogState extends State<AlarmPickerDialog> {
                   vertical: screenHeight * 0.01,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.1),
+                  color: Colors.orange.withValues(alpha:0.1),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Colors.orange.withOpacity(0.3)),
+                  border: Border.all(color: Colors.orange.withValues(alpha:0.3)),
                 ),
                 child: Row(
                   children: [

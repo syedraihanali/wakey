@@ -36,7 +36,9 @@ class AlarmWidget extends StatelessWidget {
         color: AppTextTheme.specialButton,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isActive ? AppTextTheme.primaryButton.withOpacity(0.3) : Colors.transparent,
+          color: isActive
+              ? AppTextTheme.primaryButton.withValues(alpha: 0.3)
+              : Colors.transparent,
           width: 1,
         ),
       ),
@@ -57,9 +59,9 @@ class AlarmWidget extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   date,
-                  style: AppTextTheme.bodySmallStyle(context).copyWith(
-                    color: isActive ? Colors.white60 : Colors.white38,
-                  ),
+                  style: AppTextTheme.bodySmallStyle(
+                    context,
+                  ).copyWith(color: isActive ? Colors.white60 : Colors.white38),
                 ),
               ],
             ),
@@ -69,26 +71,32 @@ class AlarmWidget extends StatelessWidget {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  color: isActive ? AppTextTheme.primaryButton.withOpacity(0.1) : Colors.transparent,
+                  color: isActive
+                      ? AppTextTheme.primaryButton.withValues(alpha: 0.1)
+                      : Colors.transparent,
                 ),
                 child: Switch(
                   value: isActive,
-                  onChanged: _isAlarmInPast() ? null : (value) {
-                    if (onToggle != null) {
-                      onToggle!(value);
-                    } else {
-                      Get.snackbar(
-                        'Info',
-                        'Alarm toggle functionality will be implemented later',
-                        backgroundColor: AppTextTheme.primaryButton,
-                        colorText: Colors.white,
-                      );
-                    }
-                  },
-                  activeColor: Colors.white,
+                  onChanged: _isAlarmInPast()
+                      ? null
+                      : (value) {
+                          if (onToggle != null) {
+                            onToggle!(value);
+                          } else {
+                            Get.snackbar(
+                              'Info',
+                              'Alarm toggle functionality will be implemented later',
+                              backgroundColor: AppTextTheme.primaryButton,
+                              colorText: Colors.white,
+                            );
+                          }
+                        },
+                  activeThumbColor: Colors.white,
                   activeTrackColor: AppTextTheme.primaryButton,
                   inactiveThumbColor: Colors.white,
-                  inactiveTrackColor: _isAlarmInPast() ? Colors.white12 : Colors.white24,
+                  inactiveTrackColor: _isAlarmInPast()
+                      ? Colors.white12
+                      : Colors.white24,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ),
@@ -118,24 +126,24 @@ class AlarmWidget extends StatelessWidget {
           backgroundColor: AppTextTheme.backgroundColor,
           title: Text(
             'Delete Alarm',
-            style: AppTextTheme.titleMediumStyle(context).copyWith(
-              color: Colors.white,
-            ),
+            style: AppTextTheme.titleMediumStyle(
+              context,
+            ).copyWith(color: Colors.white),
           ),
           content: Text(
             'Are you sure you want to delete this alarm?',
-            style: AppTextTheme.bodyMediumStyle(context).copyWith(
-              color: Colors.white70,
-            ),
+            style: AppTextTheme.bodyMediumStyle(
+              context,
+            ).copyWith(color: Colors.white70),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(
                 'Cancel',
-                style: AppTextTheme.bodyMediumStyle(context).copyWith(
-                  color: AppTextTheme.secondaryButton,
-                ),
+                style: AppTextTheme.bodyMediumStyle(
+                  context,
+                ).copyWith(color: AppTextTheme.secondaryButton),
               ),
             ),
             TextButton(
@@ -147,9 +155,9 @@ class AlarmWidget extends StatelessWidget {
               },
               child: Text(
                 'Delete',
-                style: AppTextTheme.bodyMediumStyle(context).copyWith(
-                  color: Colors.redAccent,
-                ),
+                style: AppTextTheme.bodyMediumStyle(
+                  context,
+                ).copyWith(color: Colors.redAccent),
               ),
             ),
           ],

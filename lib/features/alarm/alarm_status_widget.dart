@@ -30,8 +30,9 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
 
     try {
       final activeAlarms = AlarmStorage.getActiveFutureAlarms();
-      final pendingNotifications = await AlarmNotificationService.getPendingNotifications();
-      
+      final pendingNotifications =
+          await AlarmNotificationService.getPendingNotifications();
+
       setState(() {
         _activeAlarms = activeAlarms;
         _pendingNotifications = pendingNotifications;
@@ -50,9 +51,7 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
       return const Card(
         child: Padding(
           padding: EdgeInsets.all(16.0),
-          child: Center(
-            child: CircularProgressIndicator(),
-          ),
+          child: Center(child: CircularProgressIndicator()),
         ),
       );
     }
@@ -94,7 +93,9 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
               icon: Icons.notifications,
               title: 'Scheduled Notifications',
               value: '${_pendingNotifications.length}',
-              color: _pendingNotifications.isNotEmpty ? Colors.blue : Colors.grey,
+              color: _pendingNotifications.isNotEmpty
+                  ? Colors.blue
+                  : Colors.grey,
             ),
             if (_activeAlarms.isNotEmpty) ...[
               const SizedBox(height: 16),
@@ -139,9 +140,9 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color.withOpacity(0.3)),
+            border: Border.all(color: color.withValues(alpha: 0.3)),
           ),
           child: Text(
             value,
@@ -163,10 +164,11 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
     final nextAlarm = _activeAlarms.first;
     final now = DateTime.now();
     final duration = nextAlarm.dateTime.difference(now);
-    
+
     String timeUntil;
     if (duration.inDays > 0) {
-      timeUntil = '${duration.inDays}d ${duration.inHours % 24}h ${duration.inMinutes % 60}m';
+      timeUntil =
+          '${duration.inDays}d ${duration.inHours % 24}h ${duration.inMinutes % 60}m';
     } else if (duration.inHours > 0) {
       timeUntil = '${duration.inHours}h ${duration.inMinutes % 60}m';
     } else {
@@ -176,9 +178,9 @@ class _AlarmStatusWidgetState extends State<AlarmStatusWidget> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.blue.withOpacity(0.1),
+        color: Colors.blue.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.blue.withOpacity(0.3)),
+        border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
